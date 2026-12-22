@@ -1,0 +1,37 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: gcp-terraform-pipeline
+spec:
+  params:
+    - name: repo-url
+      type: string
+    - name: tf-command
+      type: string
+      default: "plan"
+  workspaces:
+    - name: shared-workspace
+  tasks:
+    - name: fetch-repository
+      taskRef:
+        name: git-clone
+      workspaces:
+        - name: output
+          workspace: shared-workspace
+      params:
+        - name: url
+          value: $(params.repo-url)
+        - name: revision
+          value: "main"
+
+    - name: run-terraform
+      taskRef:
+        name: terraform-cli
+      runAfter:
+        - fetch-repository
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+      params:
+        - name: command
+          value: $(params.tf-command)
