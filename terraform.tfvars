@@ -1,2 +1,2 @@
-project_id = "project-f1b10118-6e66-4c7f-a2b"
+project_id = "project-ba222518-5f24-4ee7-94b"
 region     = "asia-south1"
