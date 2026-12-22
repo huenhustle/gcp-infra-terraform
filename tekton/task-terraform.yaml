@@ -1,0 +1,35 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: terraform-cli
+spec:
+  params:
+    - name: command
+      type: string
+      default: "plan"
+  workspaces:
+    - name: source
+  steps:
+    - name: run-terraform
+      image: hashicorp/terraform:1.9
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: /var/secrets/google/gcp-key.json
+      volumeMounts:
+        - name: gcp-secret
+          mountPath: /var/secrets/google
+          readOnly: true
+      script: |
+        #!/bin/sh
+        set -e
+        terraform init
+        if [ "$(params.command)" = "apply" ]; then
+          terraform apply -auto-approve
+        else
+          terraform plan
+        fi
+  volumes:
+    - name: gcp-secret
+      secret:
+        secretName: gcp-sa-key
