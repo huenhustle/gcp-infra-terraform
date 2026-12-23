@@ -1,6 +1,6 @@
 terraform {
   backend "gcs" {
-    bucket = "project-f1b10118-6e66-4c7f-a2b-tfstate"
+    bucket = "project-ba222518-5f24-4ee7-94b"
     prefix = "terraform/state"
   }
 }
