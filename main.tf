@@ -7,6 +7,7 @@ resource "google_storage_bucket" "raw_data" {
   name          = "${var.project_id}-raw-data-bucket"
   location      = var.region
   force_destroy = true
+  uniform_bucket_level_access = true
 }
 
 resource "google_pubsub_topic" "events" {
